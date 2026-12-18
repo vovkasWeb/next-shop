@@ -1,11 +1,11 @@
-export interface ProductCartProps{
-    id: number;
-    img: string;
-    title: string;
-    description: string;
-    basePrice: number;
-    discountPercent: number;
-    reting: number;
-    weight?: string;
-    volume?: string;
+export interface ProductCardProps {
+  id: number;
+  img: string;
+  title: string;
+  description: string;
+  basePrice: number;
+  discountPercent: number;
+  rating: number;
+  categories: string[];
+  weight?: string;
 }
