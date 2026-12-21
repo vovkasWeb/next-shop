@@ -1,6 +1,5 @@
-import Image from "next/image";
-import iconRight from "../../public/icons-header/icon-arrow-right.svg";
 import ProductCard from "./ProductCard";
+import ViewAllButton from "@/components/ViewAllButton";
 import database from "@/data/database.json";
 
 const Purchases = () => {
@@ -23,18 +22,7 @@ const Purchases = () => {
           <h2 className="text-2xl xl:text-4xl text-left font-bold">
             Покупали раньше
           </h2>
-          <button className="flex flex-row items-center gap-x-2 cursor-pointer">
-            <p className="text-base text-center text-[#606060] hover:text-[#bfbfbf] duration-300">
-              Все покупки
-            </p>
-            <Image
-              src={iconRight}
-              alt="К покупкам"
-              width={24}
-              height={24}
-              sizes="24px"
-            />
-          </button>
+          <ViewAllButton btnText="Все покупки" href="/purchases" />
         </div>
         <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 xl:gap-10 justify-items-center">
           {userPurchases.map((item, index) => (

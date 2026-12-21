@@ -1,4 +1,5 @@
 export interface ProductCardProps {
+  _id?: string | number;
   id: number;
   img: string;
   title: string;

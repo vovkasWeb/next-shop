@@ -1,0 +1,1 @@
+export { getDB } from "../../utils/api-routes";
