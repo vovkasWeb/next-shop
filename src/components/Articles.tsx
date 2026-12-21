@@ -3,7 +3,7 @@ import Image from "next/image";
 import iconRight from "../../public/icons-header/icon-arrow-right.svg";
 import Link from "next/link";
 import type { Article } from "@/types/articles";
-import { getDB } from "@/lib/db";
+import { getArticles } from "@/lib/articles";
 
 const Articles = async () => {
   await connection();
@@ -12,12 +12,7 @@ const Articles = async () => {
   let loadError: string | null = null;
 
   try {
-    const db = await getDB();
-    const docs = await db.collection("articles").find().toArray();
-    articles = docs.map((doc) => ({
-      ...doc,
-      _id: doc._id?.toString() ?? "",
-    })) as Article[];
+    articles = await getArticles();
   } catch (err) {
     loadError = "Ошибка получения статей";
     console.error("Ошибка в компоненте Articles:", err);
@@ -29,7 +24,7 @@ const Articles = async () => {
         <div className="mb-4 md:mb-8 xl:mb-10 flex flex-row justify-between">
           <h2 className="text-2xl xl:text-4xl text-left font-bold">Статьи</h2>
           <Link
-            href="#"
+            href="/articles"
             className="flex flex-row items-center gap-x-2 cursor-pointer"
           >
             <p className="text-base text-center text-[#606060] hover:text-[#bfbfbf] duration-300">
@@ -51,7 +46,7 @@ const Articles = async () => {
 
         <ul className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-6">
           {articles.map((article) => (
-            <li key={String(article._id)} className="h-75 md:h-105">
+            <li key={article.id} className="h-75 md:h-105">
               <article className="bg-white h-full flex flex-col rounded overflow-hidden shadow-(--shadow-card) hover:shadow-(--shadow-article) duration-300">
                 <div className="relative h-48 w-full">
                   <Image

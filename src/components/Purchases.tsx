@@ -17,9 +17,9 @@ const Purchases = () => {
 
   return (
     <section>
-      <div className="flex flex-col justify-center xl:max-w-[1208px]">
-        <div className="mb-4 md:mb-8 xl:mb-10 flex flex-row justify-between text-[#414141]">
-          <h2 className="text-2xl xl:text-4xl text-left font-bold">
+      <div className="flex flex-col">
+        <div className="mb-4 md:mb-8 xl:mb-10 flex flex-row justify-between">
+          <h2 className="text-2xl xl:text-4xl text-left font-bold text-[#414141]">
             Покупали раньше
           </h2>
           <ViewAllButton btnText="Все покупки" href="/purchases" />

@@ -37,7 +37,7 @@ const NewProducts = async () => {
           <h2 className="text-2xl xl:text-4xl text-left font-bold text-[#414141]">
             Новинки
           </h2>
-          <ViewAllButton btnText="Все новинки" href="new" />
+          <ViewAllButton btnText="Все новинки" href="/new" />
         </div>
         <ShuffledProductGrid products={products} />
       </div>

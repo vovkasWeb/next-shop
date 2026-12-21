@@ -1,10 +1,9 @@
-import { getDB } from "../../../../utils/api-routes";
+import { getArticles } from "@/lib/articles";
 import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const db = await getDB();
-    const articles = await db.collection("articles").find().toArray();
+    const articles = await getArticles();
     return NextResponse.json(articles);
   } catch (error) {
     console.error("Ошибка сервера:", error);

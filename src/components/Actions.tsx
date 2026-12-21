@@ -1,18 +1,26 @@
-import ProductCard from "./ProductCard";
+import { connection } from "next/server";
+import ShuffledProductGrid from "./ShuffledProductGrid";
 import { ProductCardProps } from "@/types/product";
-import { shuffleArray } from "../../utils/shuffleArray";
-import ViewAllButton from "./ViewAllButton";
+import ViewAllButton from "@/components/ViewAllButton";
+import { getDB } from "@/lib/db";
 
 const Actions = async () => {
-  let products: ProductCardProps[] = [];
-  let error = null;
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/products?category=actions`
-    );
-    products = await res.json();
+  await connection();
 
-    products = shuffleArray(products);
+  let products: ProductCardProps[] = [];
+  let error: string | null = null;
+
+  try {
+    const db = await getDB();
+    const docs = await db
+      .collection("products")
+      .find({ categories: "actions" })
+      .toArray();
+
+    products = docs.map((doc) => ({
+      ...doc,
+      _id: doc._id?.toString(),
+    })) as ProductCardProps[];
   } catch (err) {
     error = "Ошибка получения акционных продуктов";
     console.error("Ошибка в компоненте Actions:", err);
@@ -29,21 +37,9 @@ const Actions = async () => {
           <h2 className="text-2xl xl:text-4xl text-left font-bold text-[#414141]">
             Акции
           </h2>
-          <ViewAllButton btnText="Все акции" href="actions" />
+          <ViewAllButton btnText="Все акции" href="/actions" />
         </div>
-        <ul className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 xl:gap-10 justify-items-center">
-          {products.slice(0, 4).map((item, index) => (
-            <li
-              key={item._id}
-              className={`${index >= 4 ? "hidden" : ""}
-            ${index >= 3 ? "md:hidden xl:block" : ""}
-            ${index >= 4 ? "xl:hidden" : ""}
-            `}
-            >
-              <ProductCard {...item} />
-            </li>
-          ))}
-        </ul>
+        <ShuffledProductGrid products={products} />
       </div>
     </section>
   );
