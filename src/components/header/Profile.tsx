@@ -1,5 +1,5 @@
 import Image from "next/image";
-import iconArrow from "/public/icons-header/icon-arrow.svg";
+import iconArrow from "../../../public/icons-header/icon-arrow.svg";
 
 const Profile = () => {
   return (

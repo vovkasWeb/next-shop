@@ -1,8 +1,8 @@
 import Image from "next/image";
-import iconBox from "/public/icons-header/icon-box.svg";
-import iconCart from "/public/icons-header/icon-cart.svg";
-import iconHeart from "/public/icons-header/icon-heart.svg";
-import iconMenuMob from "/public/icons-header/icon-menu-mob.svg";
+import iconBox from "../../../public/icons-header/icon-box.svg";
+import iconCart from "../../../public/icons-header/icon-cart.svg";
+import iconHeart from "../../../public/icons-header/icon-heart.svg";
+import iconMenuMob from "../../../public/icons-header/icon-menu-mob.svg";
 
 const TopMenu = () => {
   return (

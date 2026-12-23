@@ -1,5 +1,5 @@
 import Image from "next/image";
-import iconRight from "/public/icons-products/icon-arrow-right.svg";
+import iconRight from "../../public/icons-products/icon-arrow-right.svg";
 import Link from "next/link";
 
 const ViewAllButton = ({

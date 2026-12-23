@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import { getDB } from "../../../../utils/api-routes";
+import { getDB } from "@/lib/db";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -19,7 +19,13 @@ export async function GET(request: Request) {
       .collection("products")
       .find({ categories: category })
       .toArray();
-    return NextResponse.json(products);
+
+    return NextResponse.json(
+      products.map((product) => ({
+        ...product,
+        _id: product._id?.toString(),
+      }))
+    );
   } catch (error) {
     console.error("Ошибка сервера:", error);
     return NextResponse.json(

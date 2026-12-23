@@ -1,7 +1,7 @@
 import Image from "next/image";
-import iconHeart from "/public/icons-header/icon-heart.svg";
+import iconHeart from "../../public/icons-header/icon-heart.svg";
 import { ProductCardProps } from "@/types/product";
-import { formatPrice } from "../../utils/formatPrice";
+import { formatPrice } from "@/utils/formatPrice";
 import StarRating from "./StarRating";
 
 const cardDiscountPercent = 6;
@@ -32,7 +32,7 @@ const ProductCard = ({
     ? basePrice
     : calculatePriceByCard(finalPrice, cardDiscountPercent);
 
-  const ratingValue = rating?.rate || 5;
+  const ratingValue = rating ?? 5;
 
   return (
     <div className="flex flex-col justify-between w-40 rounded overflow-hidden bg-white md:w-[224px] xl:w-[272px] align-top p-0 hover:shadow-(--shadow-article) duration-300">

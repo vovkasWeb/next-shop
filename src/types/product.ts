@@ -9,4 +9,5 @@ export interface ProductCardProps {
   rating: number;
   categories: string[];
   weight?: string;
+  quantity?: number;
 }

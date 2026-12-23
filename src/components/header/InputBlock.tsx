@@ -1,5 +1,5 @@
 import Image from "next/image";
-import iconSearch from "/public/icons-header/icon-search.svg";
+import iconSearch from "../../../public/icons-header/icon-search.svg";
 
 const InputBlock = () => {
   return (
