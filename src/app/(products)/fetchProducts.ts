@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { ProductCardProps } from "@/types/product";
-import { shuffleArray } from "@/utils/shuffleArray";
+import { shuffleArray } from "../../../utils/shuffleArray";
 import { fetchAppJson } from "@/lib/app-fetch";
 import { getProductsByCategory } from "@/lib/products";
 

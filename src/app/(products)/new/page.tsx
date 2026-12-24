@@ -1,35 +1,25 @@
-import fetchProductsByCategory from "@/app/(products)/fetchProducts";
-import ProductsSection from "@/components/ProductsSection";
-import type { ProductCardProps } from "@/types/product";
+import fetchProductsByCategory from "../fetchProducts";
+import GenericListPage from "@/components/GenericListPage";
 
 export const metadata = {
   title: 'Новинки магазина "Северяночка"',
   description: 'Новые товары магазина "Северяночка"',
 };
 
-const AllNew = async () => {
-  let products: ProductCardProps[] = [];
-  let loadError = false;
-
-  try {
-    products = await fetchProductsByCategory("new");
-  } catch {
-    loadError = true;
-  }
-
-  if (loadError) {
-    return (
-      <div className="text-red-500">Ошибка: не удалось загрузить новинки</div>
-    );
-  }
-
-  return (
-    <ProductsSection
-      title="Все новинки"
-      viewAllButton={{ text: "На главную", href: "/" }}
-      products={products}
-    />
-  );
-};
+const AllNew = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; itemsPerPage?: string }>;
+}) => (
+  <GenericListPage
+    searchParams={searchParams}
+    props={{
+      fetchData: () => fetchProductsByCategory("new"),
+      pageTitle: "Все новинки",
+      basePath: "/new",
+      errorMessage: "Ошибка: не удалось загрузить новинки",
+    }}
+  />
+);
 
 export default AllNew;

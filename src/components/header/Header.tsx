@@ -9,7 +9,7 @@ const Header = () => {
         <LogoBlock />
         <SearchBlock />
       </div>
-    
+      <UserBlock />
     </header>
   );
 };

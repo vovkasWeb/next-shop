@@ -3,6 +3,7 @@ import { Rubik } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/header/Header";
 import "./globals.css";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const rubik = Rubik({
   variable: "--font-rubik",
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
+        <Breadcrumbs/>
         {children}
         <Footer />
       </body>

@@ -1,30 +1,25 @@
 import fetchPurchases from "@/app/(user)/fetchPurchases";
-import ProductsSection from "@/components/ProductsSection";
-import type { ProductCardProps } from "@/types/product";
+import GenericListPage from "@/components/GenericListPage";
 
-const AllPurchases = async () => {
-  let purchases: ProductCardProps[] = [];
-  let loadError = false;
-
-  try {
-    purchases = await fetchPurchases();
-  } catch {
-    loadError = true;
-  }
-
-  if (loadError) {
-    return (
-      <div className="text-red-500">Ошибка: не удалось загрузить покупки</div>
-    );
-  }
-
-  return (
-    <ProductsSection
-      title="Все покупки"
-      viewAllButton={{ text: "На главную", href: "/" }}
-      products={purchases}
-    />
-  );
+export const metadata = {
+  title: 'Покупки в магазине "Северяночка"',
+  description: 'Ранее купленные товары',
 };
+
+const AllPurchases = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string; itemsPerPage?: string }>;
+}) => (
+  <GenericListPage
+    searchParams={searchParams}
+    props={{
+      fetchData: () => fetchPurchases(),
+      pageTitle: "Все покупки",
+      basePath: "/purchases",
+      errorMessage: "Ошибка: не удалось загрузить покупки",
+    }}
+  />
+);
 
 export default AllPurchases;
